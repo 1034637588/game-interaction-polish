@@ -1,11 +1,11 @@
 ---
 name: game-interaction-polish
-description: Design, implement, and review game interaction feel using assets, animation, VFX, audio, and camera feedback, especially in PixiJS + GSAP games. Use for impact feel, button response, reel stopping, reveals, collection effects, and audiovisual polish. Does not design reward probabilities, payout algorithms, or game economies.
+description: Design, implement, and review game interaction feel using assets, animation, VFX, audio, and camera feedback, especially in PixiJS games. Use for impact feel, button response, reel stopping, state-specific reveals and replay, collection effects, and particle VFX integration. Does not design reward probabilities, payout algorithms, or game economies.
 ---
 
 # 游戏交互与表现打磨
 
-从游戏交互师、动效师与声音设计师的角度，把已有玩法事件转化为清晰、可信、节奏恰当的体验。默认面向 PixiJS + GSAP；已有项目使用其他技术时尊重项目选择。
+从游戏交互师、动效师与声音设计师的角度，把已有玩法事件转化为清晰、可信、节奏恰当的体验。重点面向 PixiJS，沿用项目已有的时间线、ticker 或 GSAP。
 
 ## 边界与交付模式
 
@@ -46,13 +46,19 @@ description: Design, implement, and review game interaction feel using assets, a
 
 对于快速重复启动的单局玩法，先安排整个“启动 → 结果可读 → 再次可操作”的周期，再分配局部动画；按 [实现与验证](references/implementation-qa.md) 检查总时长。强度与时长分开调节，不用延长等待证明打磨程度。普通路径默认即紧凑，快速/跳过是补充；特殊长流程单独编排。主动研究同机制参考、官方实现或原型比较，再给本作有理由的候选时间范围；资料不足时可用标注待验证的设计假设推进，区分实测和推断；用户举例的秒数不能自动成为目标。研究需区分结果揭晓时间、后续展示时间与玩家主动停顿，不从投注频次反推最佳动画长度。
 
-### 4. 声音是必备设计维度
+### 4. 为多阶段结果建立视觉语言
+
+先看设计稿、实际素材与真实回放，选定基础配色与装饰轮廓。为容易混淆的状态分配不同的主动作、空间范围和节奏；颜色用来辅助识别，并通过形状、文字或图标保留含义。沿用已被用户认可的选中框和反馈，只加强当前层级差异需要的部分。
+
+处理转轴揭晓、倍率、组合结果、奖励模式进出或回放时，读取 [分级演出与事件回放](references/stateful-reveals.md)。需要粒子、拖尾、烟雾或可编辑预设时，读取 [粒子工具与接入](references/particle-vfx.md)，在项目已有实现、开源运行时和预烘焙素材之间选择。
+
+### 5. 声音是必备设计维度
 
 读取 [音效清单与 prompt](references/audio-design.md)。审视现有音频，建立事件、声音、视觉动作的对应关系。
 
 即使没有音效生成或播放能力，也交付对应清单与可直接使用的素材 prompt，标记待补充项；不可把文字方案称作已生成或已试听的音效。未获得真实音频时，实现阶段应保留可接入的事件位置，避免将音效需求停留在文档中。
 
-### 5. 实现与体验验证
+### 6. 实现与体验验证
 
 实现或代码评审时读取 [PixiJS + GSAP 实现与验证](references/implementation-qa.md)。沿用现有架构，把可调手感参数集中到适当位置；只在复用需求已出现时抽取公共模块。
 
@@ -71,6 +77,10 @@ description: Design, implement, and review game interaction feel using assets, a
 验收关注操作确认、因果可读、质感一致、强弱层级、视听同步、连续操作和恢复稳定性。不要承诺“最佳手感”、留存提升或不存在的性能数据。
 
 强反馈任务额外交付：组合与强度候选的比较、至少一个关键通道的消融或交互对比，以及保留/调低某层的具体依据。明确区分冲击力、清晰度、控制感和重复疲劳；自动功能检查不能代替体验评价。测试规模与任务相称，没有真人数据时标记为设计判断，不编造平衡点或评分。
+
+## 回收下次有用的经验
+
+当任务包含维护此 skill 时，把真实项目里验证过、能改变下次决策的发现合并进最相关的参考页。保留触发条件、观察证据、取舍及适用范围；区分截图、实际试玩、听音和设备实测。项目专用色值、时长、阈值、调试开关和素材路径留在项目。新经验优先修正或替换旧建议，避免逐局追加流水账。
 
 ## 专业依据
 
